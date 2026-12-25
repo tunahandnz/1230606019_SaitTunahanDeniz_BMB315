@@ -2,6 +2,9 @@ const express = require('express');
 const cors = require('cors');
 const helmet = require('helmet');
 const authRoutes = require('./routes/auth');
+const poliklinikRoutes = require('./routes/poliklinikler');
+const doktorRoutes = require('./routes/doktorlar');
+const randevuRoutes = require('./routes/randevular');
 
 const app = express();
 
@@ -14,6 +17,9 @@ app.get('/api/health', (req, res) => {
 });
 
 app.use('/api/auth', authRoutes);
+app.use('/api/poliklinikler', poliklinikRoutes);
+app.use('/api/doktorlar', doktorRoutes);
+app.use('/api/randevular', randevuRoutes);
 
 // 404 yakalayici
 app.use((req, res) => {
